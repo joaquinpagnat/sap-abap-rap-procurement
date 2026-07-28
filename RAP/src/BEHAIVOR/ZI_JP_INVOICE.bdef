@@ -1,0 +1,85 @@
+managed implementation in class zbp_i_jp_invoice unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_JP_INVOICE alias Invoice
+persistent table zjp_po_header
+draft table zjp_po_head_draf
+lock master
+total etag LocalLastChangedAt
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  validation validateTotalAmount on save { create; update; field TotalAmount; }
+
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare {
+    validation validateTotalAmount;
+  }
+
+
+
+  association _Items { create; with draft; }
+
+  field ( numbering : managed, readonly ) InvoiceUuid;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+
+  mapping for zjp_po_header
+  {
+    InvoiceUuid        = invoice_uuid;
+    PoNumber           = po_number;
+    SupplierId         = supplier_id;
+    OrderDate          = order_date;
+    DeliveryDate       = delivery_date;
+    Status             = status;
+    TotalAmount        = total_amount;
+    CurrencyCode       = currency_code;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_JP_INV_ITEMS alias InvoiceItem
+persistent table zjp_inv_items
+draft table zjp_inv_item_dra
+lock dependent by _Invoice
+authorization dependent by _Invoice
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+  field ( readonly ) ParentUuid, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+
+  association _Invoice { with draft; }
+
+  field ( numbering : managed, readonly ) ItemUuid;
+
+  mapping for zjp_inv_items
+  {
+    ItemUuid           = item_uuid;
+    ParentUuid         = parent_uuid;
+    ItemPosition       = item_position;
+    MaterialId         = material_id;
+    Description        = description;
+    Quantity           = quantity;
+    UnitOfMeasure      = unit_of_measure;
+    PricePerUnit       = price_per_unit;
+    ItemTotalAmount    = item_total_amount;
+    CurrencyCode       = currency_code;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName:       'Artículo',
+                typeNamePlural: 'Artículos',
+                title:          { type: #STANDARD, value: 'ItemPosition' } }
+}
+annotate view ZC_JP_INV_ITEMS with
+{
+  @UI.facet: [
+    { id:            'ItemData',
+      purpose:       #STANDARD,
+      type:          #IDENTIFICATION_REFERENCE,
+      label:         'Detalle del Artículo',
+      position:      10 }
+  ]
+
+  @UI.hidden: true
+  ItemUuid;
+
+  @UI.hidden: true
+  ParentUuid;
+
+  @UI: { lineItem:       [ { position: 10, importance: #HIGH } ],
+         identification: [ { position: 10, label: 'Posición' } ] }
+  ItemPosition;
+
+  @UI: { lineItem:       [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20, label: 'Material' } ] }
+  MaterialId;
+
+  @UI: { lineItem:       [ { position: 30, importance: #HIGH } ],
+         identification: [ { position: 30, label: 'Descripción' } ] }
+  Description;
+
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40, label: 'Cantidad' } ] }
+  Quantity;
+
+  @UI.hidden: true
+  UnitOfMeasure;
+
+  @UI: { lineItem:       [ { position: 50 } ],
+         identification: [ { position: 50, label: 'Precio Unitario' } ] }
+  PricePerUnit;
+
+  @UI: { lineItem:       [ { position: 60, importance: #HIGH } ],
+         identification: [ { position: 60, label: 'Total Ítem' } ] }
+  ItemTotalAmount;
+
+  @UI.hidden: true
+  CurrencyCode;
+  
+  @UI.hidden: true
+  LastChangedBy;
+  
+  @UI.hidden: true
+  LastChangedAt;
+  
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

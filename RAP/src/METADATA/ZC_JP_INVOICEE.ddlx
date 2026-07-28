@@ -1,0 +1,76 @@
+@Metadata.layer: #CORE
+
+/* Esto define el título de la página y habilita los botones en la cabecera */
+@UI: {
+  headerInfo: { typeName:       'Orden de Compra',
+                typeNamePlural: 'Órdenes de Compra',
+                title:          { type: #STANDARD, value: 'PoNumber' } }
+}
+annotate view ZC_JP_INVOICEE with
+{
+  
+  /* Esto crea las pestañas cuando entras a ver el detalle de una orden */
+  @UI.facet: [
+    { id:            'HeaderData',
+      purpose:       #STANDARD,
+      type:          #IDENTIFICATION_REFERENCE,
+      label:         'Información General',
+      position:      10 },
+    { id:            'Items',
+      purpose:       #STANDARD,
+      type:          #LINEITEM_REFERENCE,
+      label:         'Posiciones (Ítems)',
+      position:      20,
+      targetElement: '_Items' }
+  ]
+
+  /* Ocultamos el UUID de la base de datos porque al usuario no le sirve */
+  @UI.hidden: true
+  InvoiceUuid;
+
+  /* Columna 1: Número de PO + Filtro de búsqueda */
+  @UI: { lineItem:       [ { position: 10, importance: #HIGH } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  PoNumber;
+
+  /* Columna 2: Proveedor + Filtro de búsqueda */
+  @UI: { lineItem:       [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  SupplierId;
+
+  /* Columna 3: Fecha de Orden */
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ] }
+  OrderDate;
+
+  /* Columna 4: Estado */
+  @UI: { lineItem:       [ { position: 40, importance: #HIGH } ],
+         identification: [ { position: 40 } ] }
+  Status;
+
+  /* Columna 5: Total */
+  @UI: { lineItem:       [ { position: 50 } ],
+         identification: [ { position: 50 } ] }
+  TotalAmount;
+
+  /* Ocultamos los campos administrativos de la pantalla principal */
+  @UI.hidden: true
+  CurrencyCode;
+  
+  @UI.hidden: true
+  CreatedBy;
+  
+  @UI.hidden: true
+  CreatedAt;
+  
+  @UI.hidden: true
+  LastChangedBy;
+  
+  @UI.hidden: true
+  LastChangedAt;
+  
+  @UI.hidden: true
+  LocalLastChangedAt;
+}
